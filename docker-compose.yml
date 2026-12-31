@@ -12,14 +12,18 @@ services:
 
   publisher:
     image: ubuntu:24.04
-    command: ["sleep", "infinity"]
+    command: ["/app/publisher"]
+    volumes:
+      - ./build:/app:ro
     depends_on:
       rabbitmq:
         condition: service_healthy
 
   consumer:
     image: ubuntu:24.04
-    command: ["sleep", "infinity"]
+    command: ["/app/consumer"]
+    volumes:
+      - ./build:/app:ro
     depends_on:
       rabbitmq:
         condition: service_healthy
